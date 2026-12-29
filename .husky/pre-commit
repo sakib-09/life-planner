@@ -1,0 +1,6 @@
+# Runs before every commit. Blocks secrets and personal data (the repo is public).
+node scripts/check-staged.mjs
+files=$(git diff --cached --name-only --diff-filter=ACMR)
+if [ -n "$files" ]; then
+  echo "$files" | tr '\n' '\0' | xargs -0 npx --no-install secretlint --maskSecrets
+fi

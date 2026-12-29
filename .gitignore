@@ -1,0 +1,50 @@
+# ---- Private: never commit these ----
+# The personal plan this app was built from
+PLAN.md
+# Secrets and keys (only the blank template is committed)
+.env*
+!.env.example
+*.pem
+*.key
+# Local list of personal words the pre-commit check blocks (see scripts/check-staged.mjs)
+.private-patterns
+# Database dumps and exports
+*.dump
+*.sql.gz
+life-planner-export*.json
+# Supabase CLI local state (holds project refs)
+supabase/.temp/
+supabase/.branches/
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# testing
+/coverage
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+
+# next.js
+/.next/
+/out/
+/build
+
+# misc
+.DS_Store
+
+# debug
+npm-debug.log*
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# Playwright login state (local demo account)
+/e2e/.auth/
